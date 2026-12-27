@@ -1,37 +1,66 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
 const base = import.meta.env.BASE_URL;
+const posts = (await getCollection('posts', ({ data }) => data.lang === 'zh' && !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()).slice(0, 2);
 ---
-<Base title="首页" lang="zh-CN" description="HelloWhart，个人博客与作品集。记录技术、研究、项目与日常。">
+<Base title="首页" lang="zh-CN" description="HelloWhart，个人数字空间。记录技术、研究、项目与日常。">
   <section class="hero shell">
-    <div>
-      <div class="eyebrow">PERSONAL SPACE · EST. 2026</div>
+    <div class="hero-copy-wrap">
+      <div class="eyebrow">A PERSONAL SPACE · EST. 2026</div>
       <h1>你好，世界。<br /><span class="gradient">这里是 Whart。</span></h1>
-      <p class="hero-copy">一个用于记录、探索和创造的个人空间。这里会慢慢收集技术笔记、研究想法、独立项目，以及那些值得留下的过程。</p>
-      <div class="hero-actions"><a class="button primary" href={`${base}zh/projects/`}>探索项目 ↗</a><a class="button" href={`${base}zh/blog/`}>阅读博客</a></div>
+      <p class="hero-copy">一个持续生长的个人空间。记录正在学习的东西、正在构建的项目，以及那些还没来得及成为答案的问题。</p>
+      <div class="hero-actions">
+        <a class="button primary" href={`${base}zh/blog/`}>阅读最近的记录 <span>↗</span></a>
+        <a class="button" href={`${base}zh/projects/`}>看看我在做什么</a>
+      </div>
+      <div class="hero-meta"><span><i class="status-dot"></i> OPEN TO CURIOSITY</span><span>USTC · INFORMATION SCIENCE</span></div>
     </div>
-    <div class="avatar-wrap" aria-label="Whart 的个人头像">
-      <div class="avatar-orbit" aria-hidden="true"></div>
+    <div class="avatar-wrap" aria-label="Whart 的个人形象">
+      <div class="avatar-orbit" aria-hidden="true"></div><span class="avatar-spark one"></span><span class="avatar-spark two"></span>
       <div class="avatar">W.</div>
       <div class="avatar-status"><span class="status-dot"></span> CURIOUS & BUILDING</div>
       <span class="avatar-caption">THINK · MAKE · LEARN</span>
     </div>
   </section>
 
-  <section class="section shell">
-    <div class="section-head"><div><div class="kicker">EXPLORE THE SPACE</div><h2>在这里发现</h2></div><a href={`${base}zh/about/`}>更多关于我 ↗</a></div>
+  <section class="section shell reveal">
+    <div class="section-head"><div><div class="kicker">EXPLORE THE SPACE</div><h2>从这里开始</h2><p class="section-intro">这里不是一份简历，而是一个不断更新的个人空间。你可以从不同入口了解我。</p></div></div>
     <div class="card-grid">
-      <a class="info-card" href={`${base}zh/blog/`}><span class="card-index">01 / NOTES</span><h3>技术与思考</h3><p>学习记录、技术笔记、研究阅读与灵感碎片。把过程留下来，也让知识逐渐连接。</p><div class="tag-row"><span class="tag">AI</span><span class="tag">VISION</span><span class="tag">LIFE</span></div></a>
-      <a class="info-card" href={`${base}zh/projects/`}><span class="card-index">02 / BUILDS</span><h3>正在构建</h3><p>从小实验到完整作品，记录每一次尝试、迭代与解决问题的过程。</p><div class="tag-row"><span class="tag">CODE</span><span class="tag">GAMES</span><span class="tag">TOOLS</span></div></a>
-      <a class="info-card" href={`${base}zh/about/`}><span class="card-index">03 / PROFILE</span><h3>关于我</h3><p>一个对计算机、三维视觉与具身智能保持好奇的本科生。</p><div class="tag-row"><span class="tag">STUDENT</span><span class="tag">EXPLORER</span></div></a>
+      <a class="info-card" href={`${base}zh/blog/`}><span class="card-index">01 / BLOG</span><h3>文章与思考</h3><p>技术笔记、学习总结、论文阅读与更完整的想法。整理过的内容会留在这里。</p><div class="tag-row"><span class="tag">RESEARCH</span><span class="tag">LEARNING</span><span class="tag">LIFE</span></div></a>
+      <a class="info-card" href={`${base}zh/projects/`}><span class="card-index">02 / PROJECTS</span><h3>项目与实验</h3><p>从游戏开发到三维视觉实验，记录想法如何变成可以运行的东西。</p><div class="tag-row"><span class="tag">CODE</span><span class="tag">VISION</span><span class="tag">CREATION</span></div></a>
+      <a class="info-card" href={`${base}zh/notes/`}><span class="card-index">03 / PRIVATE NOTES</span><h3>私人笔记 <span class="nav-lock">↗</span></h3><p>快速捕捉灵感，再慢慢整理。这个入口不会公开任何私人笔记内容。</p><div class="tag-row"><span class="tag">PRIVATE</span><span class="tag">QUICK CAPTURE</span></div></a>
     </div>
   </section>
 
-  <section class="section shell">
-    <div class="section-head"><div><div class="kicker">A SMALL UPDATE</div><h2>最近记录</h2></div><a href={`${base}zh/blog/`}>全部文章 ↗</a></div>
-    <a class="feature-note" href={`${base}zh/blog/hellowhart-is-live/`}>
-      <div><div class="post-meta"><span>2026.12.27</span><span>BUILD LOG</span></div><h3>HelloWhart，正式上线。</h3><p>从一个空仓库开始，把个人网站的第一版搭起来，并部署到了 GitHub Pages。</p></div>
-      <span class="note-arrow">READ THE NOTE ↗</span>
-    </a>
+  <section class="section shell reveal">
+    <div class="section-head"><div><div class="kicker">ON MY DESK</div><h2>最近在关注</h2></div><a href={`${base}zh/about/`}>关于我 ↗</a></div>
+    <div class="home-lower">
+      <article class="now-card">
+        <div><div class="kicker">NOW / 2026</div><h3>保持好奇，慢慢深入。</h3><p>比起一次性规划很远，我更想把眼前真正感兴趣的问题弄明白。</p></div>
+        <div class="now-list"><span class="now-item">多视角视觉与三维语义理解</span><span class="now-item">具身智能与机器人操作</span><span class="now-item">独立软件与游戏开发</span></div>
+      </article>
+      <a class="feature-note" href={`${base}zh/blog/`}>
+        <div><div class="kicker">A LIVING NOTEBOOK</div><h3>把过程留下来。</h3><p>学习不总是线性的，项目也不总是顺利。这里会记录结果，也会记录中间那些不那么确定的过程。</p></div>
+        <span class="note-arrow">EXPLORE THE BLOG ↗</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="section shell reveal">
+    <div class="section-head"><div><div class="kicker">LATEST ENTRIES</div><h2>最近更新</h2></div><a href={`${base}zh/blog/`}>全部文章 ↗</a></div>
+    {posts.length ? <div class="post-list">
+      {posts.map((post) => <a class="post-card" href={`${base}zh/blog/${post.data.slug}/`}>
+        <div class="post-meta"><time datetime={post.data.pubDate.toISOString()}>{post.data.pubDate.toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' })}</time><span>{post.data.category}</span></div>
+        <h2>{post.data.title}</h2><p>{post.data.description}</p>
+        <div class="tag-row">{post.data.tags.map((tag) => <span class="tag">{tag}</span>)}</div>
+      </a>)}
+    </div> : <div class="empty-state">新的记录正在准备中。</div>}
+  </section>
+  <section class="section shell reveal">
+    <div class="timeline">
+      <div class="timeline-date">THE IDEA</div><div class="timeline-body"><h3>一个不断生长的个人空间</h3><p>不急着填满每个栏目。先让它成为一个愿意经常回来的地方。</p></div>
+    </div>
   </section>
 </Base>
