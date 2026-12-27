@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+const base = import.meta.env.BASE_URL;
+---
+<Base title="首页" lang="zh-CN" description="HelloWhart，个人博客与作品集。记录技术、研究、项目与日常。">
+  <section class="hero shell">
+    <div>
+      <div class="eyebrow">PERSONAL SPACE · EST. 2026</div>
+      <h1>你好，世界。<br /><span class="gradient">这里是 Whart。</span></h1>
+      <p class="hero-copy">一个正在学习、探索，也努力把想法变成现实的地方。这里存放技术笔记、研究兴趣、正在制作的项目，以及一些值得记下来的日常。</p>
+      <div class="hero-actions"><a class="button primary" href={`${base}zh/projects/`}>探索项目 ↗</a><a class="button" href={`${base}zh/blog/`}>阅读博客</a></div>
+    </div>
+    <div class="avatar-wrap"><div class="avatar" aria-label="Whart 的文字头像">W.</div><span class="avatar-caption">THINK · MAKE · LEARN</span></div>
+  </section>
+  <section class="section shell">
+    <div class="section-head"><div><div class="kicker">WHAT'S HERE</div><h2>在这里发现</h2></div><a href={`${base}zh/about/`}>更多关于我 ↗</a></div>
+    <div class="card-grid">
+      <a class="info-card" href={`${base}zh/blog/`}><span class="card-index">01 / NOTES</span><h3>技术与思考</h3><p>学习记录、研究阅读、灵感碎片。把过程留下来，也让知识逐渐连接。</p><div class="tag-row"><span class="tag">AI</span><span class="tag">VISION</span><span class="tag">LIFE</span></div></a>
+      <a class="info-card" href={`${base}zh/projects/`}><span class="card-index">02 / BUILDS</span><h3>正在构建</h3><p>从小实验到完整作品，记录每一次尝试、迭代与解决问题的过程。</p><div class="tag-row"><span class="tag">CODE</span><span class="tag">GAMES</span><span class="tag">TOOLS</span></div></a>
+      <a class="info-card" href={`${base}zh/about/`}><span class="card-index">03 / PROFILE</span><h3>关于我</h3><p>一个对计算机、人工智能与创造充满好奇的本科生。</p><div class="tag-row"><span class="tag">STUDENT</span><span class="tag">EXPLORER</span></div></a>
+    </div>
+  </section>
+</Base>
