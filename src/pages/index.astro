@@ -1,0 +1,8 @@
+---
+const base = import.meta.env.BASE_URL;
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta http-equiv="refresh" content={`0;url=${base}zh/`} /><title>HelloWhart</title></head>
+  <body><p>Redirecting to <a href={`${base}zh/`}>HelloWhart</a>…</p><script>location.replace(new URL('zh/', document.baseURI));</script></body>
+</html>
