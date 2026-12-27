@@ -2,22 +2,36 @@
 import Base from '../../layouts/Base.astro';
 const base = import.meta.env.BASE_URL;
 ---
-<Base title="Home" lang="en" description="HelloWhart — a personal blog and portfolio.">
+<Base title="Home" lang="en" description="HelloWhart — a personal space for notes, experiments, and projects.">
   <section class="hero shell">
     <div>
       <div class="eyebrow">PERSONAL SPACE · EST. 2026</div>
       <h1>Hello, world.<br /><span class="gradient">I'm Whart.</span></h1>
-      <p class="hero-copy">A space for learning, exploring, and turning ideas into things. Here you'll find technical notes, research interests, projects in progress, and moments worth remembering.</p>
+      <p class="hero-copy">A personal space for recording, exploring, and making things. It will gradually collect technical notes, research ideas, independent projects, and the process behind them.</p>
       <div class="hero-actions"><a class="button primary" href={`${base}en/projects/`}>Explore projects ↗</a><a class="button" href={`${base}en/blog/`}>Read the blog</a></div>
     </div>
-    <div class="avatar-wrap"><div class="avatar" aria-label="Whart text avatar">W.</div><span class="avatar-caption">THINK · MAKE · LEARN</span></div>
-  </section>
-  <section class="section shell">
-    <div class="section-head"><div><div class="kicker">WHAT'S HERE</div><h2>Explore</h2></div><a href={`${base}en/about/`}>A little about me ↗</a></div>
-    <div class="card-grid">
-      <a class="info-card" href={`${base}en/blog/`}><span class="card-index">01 / NOTES</span><h3>Notes & thoughts</h3><p>Learning logs, research reading, and fragments of ideas. Keeping the process visible.</p><div class="tag-row"><span class="tag">AI</span><span class="tag">VISION</span><span class="tag">LIFE</span></div></a>
-      <a class="info-card" href={`${base}en/projects/`}><span class="card-index">02 / BUILDS</span><h3>Things in progress</h3><p>From small experiments to complete works: attempts, iterations, and lessons learned.</p><div class="tag-row"><span class="tag">CODE</span><span class="tag">GAMES</span><span class="tag">TOOLS</span></div></a>
-      <a class="info-card" href={`${base}en/about/`}><span class="card-index">03 / PROFILE</span><h3>About me</h3><p>An undergraduate curious about computer science, AI, and making things.</p><div class="tag-row"><span class="tag">STUDENT</span><span class="tag">EXPLORER</span></div></a>
+    <div class="avatar-wrap" aria-label="Whart's profile avatar">
+      <div class="avatar-orbit" aria-hidden="true"></div>
+      <div class="avatar">W.</div>
+      <div class="avatar-status"><span class="status-dot"></span> CURIOUS & BUILDING</div>
+      <span class="avatar-caption">THINK · MAKE · LEARN</span>
     </div>
+  </section>
+
+  <section class="section shell">
+    <div class="section-head"><div><div class="kicker">EXPLORE THE SPACE</div><h2>What's here</h2></div><a href={`${base}en/about/`}>A little about me ↗</a></div>
+    <div class="card-grid">
+      <a class="info-card" href={`${base}en/blog/`}><span class="card-index">01 / NOTES</span><h3>Notes & thoughts</h3><p>Learning logs, technical notes, research reading, and fragments of ideas. Keeping the process visible.</p><div class="tag-row"><span class="tag">AI</span><span class="tag">VISION</span><span class="tag">LIFE</span></div></a>
+      <a class="info-card" href={`${base}en/projects/`}><span class="card-index">02 / BUILDS</span><h3>Things in progress</h3><p>From small experiments to complete works: attempts, iterations, and lessons learned.</p><div class="tag-row"><span class="tag">CODE</span><span class="tag">GAMES</span><span class="tag">TOOLS</span></div></a>
+      <a class="info-card" href={`${base}en/about/`}><span class="card-index">03 / PROFILE</span><h3>About me</h3><p>An undergraduate curious about computer science, 3D vision, and embodied intelligence.</p><div class="tag-row"><span class="tag">STUDENT</span><span class="tag">EXPLORER</span></div></a>
+    </div>
+  </section>
+
+  <section class="section shell">
+    <div class="section-head"><div><div class="kicker">A SMALL UPDATE</div><h2>Latest note</h2></div><a href={`${base}en/blog/`}>All posts ↗</a></div>
+    <a class="feature-note" href={`${base}en/blog/hellowhart-is-live/`}>
+      <div><div class="post-meta"><span>DEC 27, 2026</span><span>BUILD LOG</span></div><h3>HelloWhart is live.</h3><p>Starting from an empty repository, the first version of this personal site is now built and deployed on GitHub Pages.</p></div>
+      <span class="note-arrow">READ THE NOTE ↗</span>
+    </a>
   </section>
 </Base>
