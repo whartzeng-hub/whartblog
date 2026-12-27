@@ -9,6 +9,12 @@ interface Props {
 const { title, description = 'HelloWhart — notes, projects, and things worth remembering.', lang = 'zh-CN' } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const isZh = lang === 'zh-CN';
+const routePath = (Astro.url.pathname.startsWith(base) ? Astro.url.pathname.slice(base.length) : Astro.url.pathname.replace(/^\/+/, '')).replace(/^(zh|en)\/?/, '');
+const suffix = routePath ? (routePath.endsWith('/') ? routePath : `${routePath}/`) : '';
+const activeSection = suffix.split('/')[0] || 'home';
+const zhHref = `${base}zh/${suffix}`;
+const enHref = `${base}en/${suffix}`;
+const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : Astro.url.href;
 ---
 <!doctype html>
 <html lang={lang}>
@@ -17,28 +23,38 @@ const isZh = lang === 'zh-CN';
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#0b0d14" />
     <meta name="description" content={description} />
-    <title>{title} · HelloWhart</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="HelloWhart" />
+    <meta property="og:title" content={`${title} · HelloWhart`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <title>{title} · HelloWhart</title>
   </head>
   <body>
-    <div class="ambient ambient-one"></div>
-    <div class="ambient ambient-two"></div>
+    <a class="skip-link" href="#main-content">{isZh ? '跳到正文' : 'Skip to content'}</a>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
     <header class="site-header shell">
       <a class="wordmark" href={`${base}${isZh ? 'zh/' : 'en/'}`} aria-label="HelloWhart home">
         <span class="wordmark-mark">h.</span><span>HelloWhart</span>
       </a>
-      <nav aria-label="Main navigation">
-        <a href={`${base}${isZh ? 'zh/' : 'en/'}`}>{isZh ? '首页' : 'Home'}</a>
-        <a href={`${base}${isZh ? 'zh/blog/' : 'en/blog/'}`}>Blog</a>
-        <a href={`${base}${isZh ? 'zh/projects/' : 'en/projects/'}`}>{isZh ? '项目' : 'Projects'}</a>
-        <a href={`${base}${isZh ? 'zh/about/' : 'en/about/'}`}>{isZh ? '关于' : 'About'}</a>
+      <nav aria-label={isZh ? '主导航' : 'Main navigation'}>
+        <a href={`${base}${isZh ? 'zh/' : 'en/'}`} aria-current={activeSection === 'home' ? 'page' : undefined}>{isZh ? '首页' : 'Home'}</a>
+        <a href={`${base}${isZh ? 'zh/blog/' : 'en/blog/'}`} aria-current={activeSection === 'blog' ? 'page' : undefined}>Blog</a>
+        <a href={`${base}${isZh ? 'zh/projects/' : 'en/projects/'}`} aria-current={activeSection === 'projects' ? 'page' : undefined}>{isZh ? '项目' : 'Projects'}</a>
+        <a href={`${base}${isZh ? 'zh/about/' : 'en/about/'}`} aria-current={activeSection === 'about' ? 'page' : undefined}>{isZh ? '关于' : 'About'}</a>
       </nav>
-      <div class="language-switch"><a href={`${base}zh/`}>中</a><span>/</span><a href={`${base}en/`}>EN</a></div>
+      <div class="language-switch" aria-label={isZh ? '切换语言' : 'Switch language'}>
+        <a href={zhHref} lang="zh-CN" aria-current={isZh ? 'true' : undefined}>中</a><span>/</span><a href={enHref} lang="en" aria-current={!isZh ? 'true' : undefined}>EN</a>
+      </div>
     </header>
-    <main><slot /></main>
+    <main id="main-content"><slot /></main>
     <footer class="site-footer shell">
       <span>© {new Date().getFullYear()} HelloWhart</span>
       <span>{isZh ? '保持好奇，持续构建。' : 'Stay curious. Keep building.'}</span>
+      <a href="https://github.com/whartzeng-hub/whartblog" target="_blank" rel="noreferrer">GitHub ↗</a>
     </footer>
   </body>
 </html>
