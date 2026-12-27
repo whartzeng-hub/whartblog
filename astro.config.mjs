@@ -3,6 +3,7 @@ import mdx from '@astrojs/mdx';
 
 export default defineConfig({
   site: 'https://whartzeng-hub.github.io',
-  base: '/whartblog',
+  base: '/whartblog/',
+  trailingSlash: 'always',
   integrations: [mdx()],
 });
