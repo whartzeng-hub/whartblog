@@ -1,0 +1,44 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  lang?: 'zh-CN' | 'en';
+}
+const { title, description = 'HelloWhart — notes, projects, and things worth remembering.', lang = 'zh-CN' } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const isZh = lang === 'zh-CN';
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b0d14" />
+    <meta name="description" content={description} />
+    <title>{title} · HelloWhart</title>
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <header class="site-header shell">
+      <a class="wordmark" href={`${base}${isZh ? 'zh/' : 'en/'}`} aria-label="HelloWhart home">
+        <span class="wordmark-mark">h.</span><span>HelloWhart</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href={`${base}${isZh ? 'zh/' : 'en/'}`}>{isZh ? '首页' : 'Home'}</a>
+        <a href={`${base}${isZh ? 'zh/blog/' : 'en/blog/'}`}>Blog</a>
+        <a href={`${base}${isZh ? 'zh/projects/' : 'en/projects/'}`}>{isZh ? '项目' : 'Projects'}</a>
+        <a href={`${base}${isZh ? 'zh/about/' : 'en/about/'}`}>{isZh ? '关于' : 'About'}</a>
+      </nav>
+      <div class="language-switch"><a href={`${base}zh/`}>中</a><span>/</span><a href={`${base}en/`}>EN</a></div>
+    </header>
+    <main><slot /></main>
+    <footer class="site-footer shell">
+      <span>© {new Date().getFullYear()} HelloWhart</span>
+      <span>{isZh ? '保持好奇，持续构建。' : 'Stay curious. Keep building.'}</span>
+    </footer>
+  </body>
+</html>
