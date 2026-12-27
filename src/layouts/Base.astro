@@ -100,7 +100,7 @@ const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).href :
 </script>
   
   <script>
-    const canvas = document.querySelector('#cosmos-canvas');
+    const canvas = document.querySelector<HTMLCanvasElement>('#cosmos-canvas');
     const context = canvas?.getContext('2d');
     if (canvas && context) {
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -111,7 +111,7 @@ const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).href :
       let particles = [];
       let frame = 0;
       let lastTime = 0;
-      const random = (min, max) => min + Math.random() * (max - min);
+      const random = (min: number, max: number): number => min + Math.random() * (max - min);
 
       const resize = () => {
         const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -131,7 +131,7 @@ const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).href :
         if (reducedMotion) draw(0);
       };
 
-      const draw = (time) => {
+      const draw = (time: number) => {
         context.clearRect(0, 0, width, height);
         const delta = Math.min((time - (lastTime || time)) / 16.67, 2);
         lastTime = time;
