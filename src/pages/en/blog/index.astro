@@ -1,9 +1,25 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+const base = import.meta.env.BASE_URL;
+const posts = (await getCollection('posts', ({ data }) => data.lang === 'en' && !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 ---
-<Base title="Blog" lang="en">
+<Base title="Blog" lang="en" description="Technical notes, project logs, and thoughts by Whart.">
   <section class="page shell">
     <div class="page-heading"><div class="kicker">THE NOTEBOOK</div><h1>Blog & notes<span class="gradient">.</span></h1><p>Learning logs, technical notes, research reading, and occasional thoughts. A place to make the process visible.</p></div>
-    <div class="empty-state">The first post is on its way.<br />Check back soon.</div>
+    {posts.length > 0 ? (
+      <div class="post-list">
+        {posts.map((post) => (
+          <a class="post-card" href={`${base}en/blog/${post.data.slug}/`}>
+            <div class="post-meta"><time datetime={post.data.pubDate.toISOString()}>{post.data.pubDate.toLocaleDateString('en', { year: 'numeric', month: 'short', day: 'numeric' })}</time><span>{post.data.category}</span></div>
+            <h2>{post.data.title}</h2>
+            <p>{post.data.description}</p>
+            <div class="tag-row">{post.data.tags.map((tag) => <span class="tag">{tag}</span>)}</div>
+          </a>
+        ))}
+      </div>
+    ) : <div class="empty-state">No posts published yet.<br />New notes are being prepared.</div>}
   </section>
 </Base>
