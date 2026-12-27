@@ -1,0 +1,43 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const base = import.meta.env.BASE_URL;
+const posts = (await getCollection('posts', ({ data }) => data.lang === 'zh' && !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+<Base title="搜索" lang="zh-CN" description="搜索 HelloWhart 的公开文章。">
+  <section class="page shell">
+    <div class="page-heading"><div class="kicker">FIND SOMETHING</div><h1>搜索<span class="gradient">。</span></h1><p>在公开文章中查找标题、摘要和标签。私人 Notes 不会出现在搜索结果里。</p></div>
+    <label class="search-box"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.8" cy="8.8" r="5.6"></circle><path d="m13 13 4 4"></path></svg><input id="site-search" type="search" placeholder="试试「三维视觉」或「项目」…" autocomplete="off" /><span class="tag">⌘ K</span></label>
+    <div class="search-count" id="search-count">全部公开文章 · {posts.length} 篇</div>
+    <div class="post-list" id="search-results">
+      {posts.map((post) => <a class="post-card search-result" data-search={`${post.data.title} ${post.data.description} ${post.data.category} ${post.data.tags.join(' ')}`.toLowerCase()} href={`${base}zh/blog/${post.data.slug}/`}>
+        <div class="post-meta"><time datetime={post.data.pubDate.toISOString()}>{post.data.pubDate.toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' })}</time><span>{post.data.category}</span></div><h2>{post.data.title}</h2><p>{post.data.description}</p><div class="tag-row">{post.data.tags.map((tag) => <span class="tag">{tag}</span>)}</div>
+      </a>)}
+    </div>
+    <div class="empty-state search-empty" id="search-empty">没有找到匹配的文章。试试其他关键词。</div>
+  </section>
+</Base>
+<script>
+  const input = document.querySelector<HTMLInputElement>('#site-search');
+  const items = [...document.querySelectorAll<HTMLElement>('.search-result')];
+  const count = document.querySelector<HTMLElement>('#search-count');
+  const empty = document.querySelector<HTMLElement>('#search-empty');
+  window.addEventListener('keydown', (event) => {
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+      event.preventDefault();
+      input?.focus();
+    }
+  });
+  input?.addEventListener('input', () => {
+    const query = input.value.trim().toLocaleLowerCase();
+    let visible = 0;
+    items.forEach((item) => {
+      const match = !query || (item.dataset.search ?? '').includes(query);
+      item.hidden = !match;
+      if (match) visible += 1;
+    });
+    if (count) count.textContent = query ? `找到 ${visible} 篇文章` : `全部公开文章 · ${visible} 篇`;
+    if (empty) empty.style.display = visible ? 'none' : 'block';
+  });
+</script>

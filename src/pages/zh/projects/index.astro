@@ -1,13 +1,14 @@
 ---
 import Base from '../../../layouts/Base.astro';
+const base = import.meta.env.BASE_URL;
 ---
-<Base title="项目" lang="zh-CN">
+<Base title="项目" lang="zh-CN" description="Whart 的独立项目、软件开发与视觉研究实验。">
   <section class="page shell">
-    <div class="page-heading"><div class="kicker">SELECTED BUILDS</div><h1>项目与实验<span class="gradient">。</span></h1><p>一些正在进行或已经完成的尝试。比起宏大的计划，我更在意把它们真正做出来。</p></div>
+    <div class="page-heading"><div class="kicker">SELECTED BUILDS</div><h1>项目与实验<span class="gradient">。</span></h1><p>一些正在进行或已经完成的尝试。比起宏大的计划，我更在意把它们真正做出来，并留下迭代的痕迹。</p></div>
     <div class="project-list">
-      <article class="project-card"><div><div class="kicker">GAME DEVELOPMENT</div><h3>MoonDeath</h3><p>一款以像素场景与手绘角色为视觉方向的 2D 冒险游戏，围绕探索、认知与叙事展开。使用 Phaser、TypeScript 与 Tiled 构建。</p><div class="tag-row"><span class="tag">PHASER</span><span class="tag">TYPESCRIPT</span><span class="tag">GAME</span></div></div><span class="project-meta">IN DEVELOPMENT ↗</span></article>
-      <article class="project-card"><div><div class="kicker">COMPUTER VISION</div><h3>3D Semantic Demo</h3><p>探索从二维目标识别到三维空间定位的基础流程：结合深度信息进行反投影，并尝试多视角结果融合与可靠性评估。</p><div class="tag-row"><span class="tag">PYTHON</span><span class="tag">3D VISION</span><span class="tag">RESEARCH</span></div></div><span class="project-meta">PLANNING</span></article>
-      <article class="project-card"><div><div class="kicker">PERSONAL WEB</div><h3>HelloWhart</h3><p>这个网站本身。一个双语的个人博客与作品集，使用 Astro 构建并部署在 GitHub Pages。</p><div class="tag-row"><span class="tag">ASTRO</span><span class="tag">MDX</span><span class="tag">WEB</span></div></div><span class="project-meta">BUILDING NOW</span></article>
+      <article class="project-card reveal"><div><div class="kicker">01 / GAME DEVELOPMENT</div><h3>MoonDeath</h3><p>一款以像素场景与手绘角色为视觉方向的 2D 冒险游戏，围绕探索、认知与叙事展开。使用 Phaser、TypeScript 与 Tiled 构建。</p><div class="tag-row"><span class="tag">PHASER</span><span class="tag">TYPESCRIPT</span><span class="tag">GAME DESIGN</span></div><div class="project-links"><a href="https://github.com/whartzeng-hub/MoonDeath" target="_blank" rel="noreferrer">GitHub 仓库 ↗</a></div></div><span class="project-meta">IN DEVELOPMENT</span></article>
+      <article class="project-card reveal"><div><div class="kicker">02 / COMPUTER VISION</div><h3>3D Semantic Demo</h3><p>探索从二维目标识别到三维空间定位的基础流程：结合深度信息进行反投影，并尝试跨视角实例关联、结果融合与可靠性评估。</p><div class="tag-row"><span class="tag">PYTHON</span><span class="tag">3D VISION</span><span class="tag">MULTI-VIEW</span></div></div><span class="project-meta">EXPLORATION</span></article>
+      <article class="project-card reveal"><div><div class="kicker">03 / PERSONAL WEB</div><h3>HelloWhart</h3><p>这个网站本身。一个双语的个人空间，使用 Astro、TypeScript 与 MDX 构建，公开内容由 GitHub 管理。</p><div class="tag-row"><span class="tag">ASTRO</span><span class="tag">MDX</span><span class="tag">GITHUB PAGES</span></div><div class="project-links"><a href="https://github.com/whartzeng-hub/whartblog" target="_blank" rel="noreferrer">网站源码 ↗</a></div></div><span class="project-meta">BUILDING</span></article>
     </div>
   </section>
 </Base>

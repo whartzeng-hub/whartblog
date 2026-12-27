@@ -1,37 +1,66 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
 const base = import.meta.env.BASE_URL;
+const posts = (await getCollection('posts', ({ data }) => data.lang === 'en' && !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()).slice(0, 2);
 ---
-<Base title="Home" lang="en" description="HelloWhart — a personal space for notes, experiments, and projects.">
+<Base title="Home" lang="en" description="HelloWhart — a personal digital space for notes, experiments, projects, and thoughts.">
   <section class="hero shell">
-    <div>
-      <div class="eyebrow">PERSONAL SPACE · EST. 2026</div>
+    <div class="hero-copy-wrap">
+      <div class="eyebrow">A PERSONAL SPACE · EST. 2026</div>
       <h1>Hello, world.<br /><span class="gradient">I'm Whart.</span></h1>
-      <p class="hero-copy">A personal space for recording, exploring, and making things. It will gradually collect technical notes, research ideas, independent projects, and the process behind them.</p>
-      <div class="hero-actions"><a class="button primary" href={`${base}en/projects/`}>Explore projects ↗</a><a class="button" href={`${base}en/blog/`}>Read the blog</a></div>
+      <p class="hero-copy">A personal space that grows over time. A place for things I'm learning, projects I'm building, and questions that haven't become answers yet.</p>
+      <div class="hero-actions">
+        <a class="button primary" href={`${base}en/blog/`}>Read the latest <span>↗</span></a>
+        <a class="button" href={`${base}en/projects/`}>See what I'm building</a>
+      </div>
+      <div class="hero-meta"><span><i class="status-dot"></i> OPEN TO CURIOSITY</span><span>USTC · INFORMATION SCIENCE</span></div>
     </div>
-    <div class="avatar-wrap" aria-label="Whart's profile avatar">
-      <div class="avatar-orbit" aria-hidden="true"></div>
+    <div class="avatar-wrap" aria-label="Whart's profile identity">
+      <div class="avatar-orbit" aria-hidden="true"></div><span class="avatar-spark one"></span><span class="avatar-spark two"></span>
       <div class="avatar">W.</div>
       <div class="avatar-status"><span class="status-dot"></span> CURIOUS & BUILDING</div>
       <span class="avatar-caption">THINK · MAKE · LEARN</span>
     </div>
   </section>
 
-  <section class="section shell">
-    <div class="section-head"><div><div class="kicker">EXPLORE THE SPACE</div><h2>What's here</h2></div><a href={`${base}en/about/`}>A little about me ↗</a></div>
+  <section class="section shell reveal">
+    <div class="section-head"><div><div class="kicker">EXPLORE THE SPACE</div><h2>Find your way around</h2><p class="section-intro">This isn't a résumé. It's a personal space in progress, with a few different ways to get to know me.</p></div></div>
     <div class="card-grid">
-      <a class="info-card" href={`${base}en/blog/`}><span class="card-index">01 / NOTES</span><h3>Notes & thoughts</h3><p>Learning logs, technical notes, research reading, and fragments of ideas. Keeping the process visible.</p><div class="tag-row"><span class="tag">AI</span><span class="tag">VISION</span><span class="tag">LIFE</span></div></a>
-      <a class="info-card" href={`${base}en/projects/`}><span class="card-index">02 / BUILDS</span><h3>Things in progress</h3><p>From small experiments to complete works: attempts, iterations, and lessons learned.</p><div class="tag-row"><span class="tag">CODE</span><span class="tag">GAMES</span><span class="tag">TOOLS</span></div></a>
-      <a class="info-card" href={`${base}en/about/`}><span class="card-index">03 / PROFILE</span><h3>About me</h3><p>An undergraduate curious about computer science, 3D vision, and embodied intelligence.</p><div class="tag-row"><span class="tag">STUDENT</span><span class="tag">EXPLORER</span></div></a>
+      <a class="info-card" href={`${base}en/blog/`}><span class="card-index">01 / BLOG</span><h3>Writing & thoughts</h3><p>Technical notes, learning logs, paper reading, and more developed ideas. Things worth organizing stay here.</p><div class="tag-row"><span class="tag">RESEARCH</span><span class="tag">LEARNING</span><span class="tag">LIFE</span></div></a>
+      <a class="info-card" href={`${base}en/projects/`}><span class="card-index">02 / PROJECTS</span><h3>Projects & experiments</h3><p>From game development to 3D vision experiments: ideas turning into things that actually run.</p><div class="tag-row"><span class="tag">CODE</span><span class="tag">VISION</span><span class="tag">CREATION</span></div></a>
+      <a class="info-card" href={`${base}en/notes/`}><span class="card-index">03 / PRIVATE NOTES</span><h3>Private notes <span class="nav-lock">↗</span></h3><p>Capture ideas quickly and organize them later. Private note content is never published here.</p><div class="tag-row"><span class="tag">PRIVATE</span><span class="tag">QUICK CAPTURE</span></div></a>
     </div>
   </section>
 
-  <section class="section shell">
-    <div class="section-head"><div><div class="kicker">A SMALL UPDATE</div><h2>Latest note</h2></div><a href={`${base}en/blog/`}>All posts ↗</a></div>
-    <a class="feature-note" href={`${base}en/blog/hellowhart-is-live/`}>
-      <div><div class="post-meta"><span>DEC 27, 2026</span><span>BUILD LOG</span></div><h3>HelloWhart is live.</h3><p>Starting from an empty repository, the first version of this personal site is now built and deployed on GitHub Pages.</p></div>
-      <span class="note-arrow">READ THE NOTE ↗</span>
-    </a>
+  <section class="section shell reveal">
+    <div class="section-head"><div><div class="kicker">ON MY DESK</div><h2>What I'm exploring</h2></div><a href={`${base}en/about/`}>About me ↗</a></div>
+    <div class="home-lower">
+      <article class="now-card">
+        <div><div class="kicker">NOW / 2026</div><h3>Stay curious. Go deeper.</h3><p>Rather than planning every distant step, I'd rather understand the questions that genuinely interest me right now.</p></div>
+        <div class="now-list"><span class="now-item">Multi-view vision & 3D semantics</span><span class="now-item">Embodied AI & robot manipulation</span><span class="now-item">Independent software & game development</span></div>
+      </article>
+      <a class="feature-note" href={`${base}en/blog/`}>
+        <div><div class="kicker">A LIVING NOTEBOOK</div><h3>Keep the process visible.</h3><p>Learning isn't always linear, and projects don't always go smoothly. This space is for outcomes as well as the uncertain parts in between.</p></div>
+        <span class="note-arrow">EXPLORE THE BLOG ↗</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="section shell reveal">
+    <div class="section-head"><div><div class="kicker">LATEST ENTRIES</div><h2>Recently updated</h2></div><a href={`${base}en/blog/`}>All posts ↗</a></div>
+    {posts.length ? <div class="post-list">
+      {posts.map((post) => <a class="post-card" href={`${base}en/blog/${post.data.slug}/`}>
+        <div class="post-meta"><time datetime={post.data.pubDate.toISOString()}>{post.data.pubDate.toLocaleDateString('en', { year: 'numeric', month: 'short', day: 'numeric' })}</time><span>{post.data.category}</span></div>
+        <h2>{post.data.title}</h2><p>{post.data.description}</p>
+        <div class="tag-row">{post.data.tags.map((tag) => <span class="tag">{tag}</span>)}</div>
+      </a>)}
+    </div> : <div class="empty-state">New entries are on their way.</div>}
+  </section>
+  <section class="section shell reveal">
+    <div class="timeline">
+      <div class="timeline-date">THE IDEA</div><div class="timeline-body"><h3>A personal space that keeps growing</h3><p>No need to fill every section at once. First, make it a place worth coming back to.</p></div>
+    </div>
   </section>
 </Base>

@@ -1,13 +1,14 @@
 ---
 import Base from '../../../layouts/Base.astro';
+const base = import.meta.env.BASE_URL;
 ---
-<Base title="Projects" lang="en">
+<Base title="Projects" lang="en" description="Independent projects, software development, and visual research experiments by Whart.">
   <section class="page shell">
-    <div class="page-heading"><div class="kicker">SELECTED BUILDS</div><h1>Projects & experiments<span class="gradient">.</span></h1><p>Things I've built, explored, or am still figuring out. The goal is to turn ideas into working things.</p></div>
+    <div class="page-heading"><div class="kicker">SELECTED BUILDS</div><h1>Projects & experiments<span class="gradient">.</span></h1><p>Things I've built, explored, or am still figuring out. The goal is to make ideas real and keep a record of the iterations.</p></div>
     <div class="project-list">
-      <article class="project-card"><div><div class="kicker">GAME DEVELOPMENT</div><h3>MoonDeath</h3><p>A 2D adventure game with pixel-art environments and hand-painted character portraits, built around exploration, cognition, and narrative. Powered by Phaser, TypeScript, and Tiled.</p><div class="tag-row"><span class="tag">PHASER</span><span class="tag">TYPESCRIPT</span><span class="tag">GAME</span></div></div><span class="project-meta">IN DEVELOPMENT ↗</span></article>
-      <article class="project-card"><div><div class="kicker">COMPUTER VISION</div><h3>3D Semantic Demo</h3><p>An exploration of the pipeline from 2D object recognition to 3D localization: depth back-projection, multi-view fusion, and reliability estimation.</p><div class="tag-row"><span class="tag">PYTHON</span><span class="tag">3D VISION</span><span class="tag">RESEARCH</span></div></div><span class="project-meta">PLANNING</span></article>
-      <article class="project-card"><div><div class="kicker">PERSONAL WEB</div><h3>HelloWhart</h3><p>This website: a bilingual personal blog and portfolio built with Astro and deployed on GitHub Pages.</p><div class="tag-row"><span class="tag">ASTRO</span><span class="tag">MDX</span><span class="tag">WEB</span></div></div><span class="project-meta">BUILDING NOW</span></article>
+      <article class="project-card reveal"><div><div class="kicker">01 / GAME DEVELOPMENT</div><h3>MoonDeath</h3><p>A 2D adventure game with pixel-art environments and hand-painted character portraits, built around exploration, cognition, and narrative. Powered by Phaser, TypeScript, and Tiled.</p><div class="tag-row"><span class="tag">PHASER</span><span class="tag">TYPESCRIPT</span><span class="tag">GAME DESIGN</span></div><div class="project-links"><a href="https://github.com/whartzeng-hub/MoonDeath" target="_blank" rel="noreferrer">GitHub repository ↗</a></div></div><span class="project-meta">IN DEVELOPMENT</span></article>
+      <article class="project-card reveal"><div><div class="kicker">02 / COMPUTER VISION</div><h3>3D Semantic Demo</h3><p>An exploration of the pipeline from 2D object recognition to 3D localization: depth back-projection, cross-view instance association, fusion, and reliability estimation.</p><div class="tag-row"><span class="tag">PYTHON</span><span class="tag">3D VISION</span><span class="tag">MULTI-VIEW</span></div></div><span class="project-meta">EXPLORATION</span></article>
+      <article class="project-card reveal"><div><div class="kicker">03 / PERSONAL WEB</div><h3>HelloWhart</h3><p>This website: a bilingual personal space built with Astro, TypeScript, and MDX. Public content is managed through GitHub.</p><div class="tag-row"><span class="tag">ASTRO</span><span class="tag">MDX</span><span class="tag">GITHUB PAGES</span></div><div class="project-links"><a href="https://github.com/whartzeng-hub/whartblog" target="_blank" rel="noreferrer">Source repository ↗</a></div></div><span class="project-meta">BUILDING</span></article>
     </div>
   </section>
 </Base>
